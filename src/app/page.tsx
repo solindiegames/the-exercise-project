@@ -1,69 +1,139 @@
 import Image from "next/image";
+import { CalendarDays, ClipboardList, Eye, HeartHandshake, MapPin, Trophy, User } from "lucide-react";
+import { Button } from "@/components/Button";
+import { CTASection } from "@/components/CTASection";
+import { FeatureCard } from "@/components/FeatureCard";
+import { Section, SectionHeading } from "@/components/Section";
+import { Testimonial, placeholderTestimonials } from "@/components/Testimonial";
+import { bookingHref, chatHref, site } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <section className="relative overflow-hidden bg-forest text-offwhite">
+        <div
+          className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-forest-light opacity-60"
+          aria-hidden="true"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <p className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-sandstone">
+              Small-group training · Sutherland NSW
+            </p>
+            <h1 className="text-4xl font-extrabold leading-[1.1] sm:text-5xl md:text-6xl">
+              Individualised by design.{" "}
+              <span className="text-sandstone">Stronger by nature.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-offwhite/85 md:text-xl">
+              Small-group training in Sutherland where everyone follows their own program, written
+              for them, with hands-on coaching every session.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button href={chatHref} size="lg">
+                Book a free chat
+              </Button>
+              <Button href={bookingHref} variant="light" size="lg">
+                Book a class
+              </Button>
+            </div>
+          </div>
+          <div className="relative hidden aspect-[4/3] w-full overflow-hidden rounded-3xl border border-sandstone/20 md:block">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/images/hero.jpg"
+              alt="Coach guiding a client through an individualised gym session"
+              fill
+              priority
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover grayscale contrast-105"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <Section tone="offwhite">
+        <blockquote className="mx-auto max-w-3xl text-center font-heading text-2xl font-semibold leading-snug text-forest md:text-3xl">
+          &ldquo;Exercise should be more than just going to the gym. It should help you move
+          better, feel stronger and build a body capable of supporting the life you want to
+          live.&rdquo;
+        </blockquote>
+        <p className="mt-5 text-center text-charcoal/60">Jayden, founder</p>
+      </Section>
+
+      <Section tone="white">
+        <SectionHeading eyebrow="Why TEP" title="What makes TEP different" center />
+        <div className="grid gap-6 md:grid-cols-3">
+          <FeatureCard icon={ClipboardList} title="Your program, not a template.">
+            Every person follows their own program built from their goals, history and how they
+            move.
+          </FeatureCard>
+          <FeatureCard icon={Eye} title="Coached, not just supervised.">
+            Small groups mean I&apos;m watching, cueing and adjusting your training every session.
+          </FeatureCard>
+          <FeatureCard icon={HeartHandshake} title="A community that keeps you going.">
+            The social side, accountability and consistency of group training, without losing the
+            personal touch.
+          </FeatureCard>
+        </div>
+      </Section>
+
+      <Section tone="offwhite">
+        <SectionHeading eyebrow="Who it's for" title="Built for real people (and footballers)" />
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-3xl bg-white p-8 shadow-sm">
+            <User size={32} className="text-accent" aria-hidden="true" />
+            <h3 className="mt-4 text-2xl font-bold text-forest">Everyday people</h3>
+            <p className="mt-3 text-charcoal/80">
+              Returning to exercise, managing an old injury or limitation, or people who&apos;ve
+              never quite clicked with a traditional gym and want to move and feel better.
+            </p>
+          </div>
+          <div className="rounded-3xl bg-forest p-8 text-offwhite shadow-sm">
+            <Trophy size={32} className="text-sandstone" aria-hidden="true" />
+            <h3 className="mt-4 text-2xl font-bold">Athletes, especially footballers</h3>
+            <p className="mt-3 text-offwhite/85">
+              Younger and developing players who want to move better, get quicker and get a little
+              faster, and build a body that holds up across a season.
+            </p>
+          </div>
+        </div>
+        <div className="mt-8">
+          <Button href="/how-it-works" variant="secondary">
+            See how TEP works
+          </Button>
+        </div>
+      </Section>
+
+      <section className="bg-accent text-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-3">
+            <CalendarDays size={26} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <div>
+              <p className="font-heading text-lg font-bold">
+                Monday and Thursday, 7:00–8:15 pm
+              </p>
+              <p className="text-white/85">Classes resume {site.resumeDate}</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <MapPin size={26} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <div>
+              <p className="font-heading text-lg font-bold">{site.venue}, Sutherland</p>
+              <p className="text-white/85">{site.addressNote}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Section tone="sandstone">
+        <SectionHeading eyebrow="Kind words" title="What people say about TEP" center />
+        <div className="grid gap-6 md:grid-cols-3">
+          {placeholderTestimonials.map((t) => (
+            <Testimonial key={t.quote} {...t} />
+          ))}
+        </div>
+      </Section>
+
+      <CTASection />
+    </>
   );
 }
