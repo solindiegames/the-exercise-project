@@ -1,4 +1,5 @@
 import Image from "next/image";
+import heroImg from "../../public/images/hero.jpg";
 import { CalendarDays, ClipboardList, Eye, HeartHandshake, MapPin, Trophy, User } from "lucide-react";
 import { Button } from "@/components/Button";
 import { CTASection } from "@/components/CTASection";
@@ -39,7 +40,7 @@ export default function Home() {
           </div>
           <div className="relative hidden aspect-[4/3] w-full overflow-hidden rounded-3xl border border-sandstone/20 md:block">
             <Image
-              src="/images/hero.jpg"
+              src={heroImg}
               alt="Coach guiding a client through an individualised gym session"
               fill
               priority

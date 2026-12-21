@@ -14,6 +14,7 @@ import { FeatureCard } from "@/components/FeatureCard";
 import { PageHero } from "@/components/Hero";
 import { OnboardingSteps } from "@/components/OnboardingSteps";
 import Image from "next/image";
+import trainingImg from "../../../public/images/training.jpg";
 import { Section, SectionHeading } from "@/components/Section";
 import { chatHref } from "@/lib/site";
 import { Button } from "@/components/Button";
@@ -104,7 +105,7 @@ export default function HowItWorksPage() {
             </p>
             <div className="relative mt-8 hidden aspect-video w-full overflow-hidden rounded-3xl md:block">
               <Image
-                src="/images/training.jpg"
+                src={trainingImg}
                 alt="Client training on their individualised program"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"

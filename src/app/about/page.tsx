@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/Hero";
 import Image from "next/image";
+import aboutImg from "../../../public/images/about.jpg";
 import { Section, SectionHeading } from "@/components/Section";
 import { ConfirmTag, Timeline } from "@/components/Timeline";
 
@@ -24,7 +25,7 @@ export default function AboutPage() {
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div className="relative hidden aspect-[4/5] w-full overflow-hidden rounded-3xl md:block">
             <Image
-              src="/images/about.jpg"
+              src={aboutImg}
               alt="Strength training in the gym"
               fill
               priority
