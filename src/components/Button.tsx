@@ -29,11 +29,18 @@ export function Button({
   size?: Size;
   className?: string;
 }) {
+  const classes = `inline-flex items-center justify-center rounded-full font-heading font-semibold transition-colors ${variants[variant]} ${sizes[size]} ${className}`;
+
+  if (/^https?:\/\//.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <Link
-      href={href}
-      className={`inline-flex items-center justify-center rounded-full font-heading font-semibold transition-colors ${variants[variant]} ${sizes[size]} ${className}`}
-    >
+    <Link href={href} className={classes}>
       {children}
     </Link>
   );

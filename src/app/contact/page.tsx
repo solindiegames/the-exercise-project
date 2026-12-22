@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { AtSign, CalendarClock, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { AtSign, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Accordion } from "@/components/Accordion";
-import { ContactForm } from "@/components/ContactForm";
+import { Button } from "@/components/Button";
 import { PageHero } from "@/components/Hero";
 import { Section, SectionHeading } from "@/components/Section";
-import { site } from "@/lib/site";
+import { bookingHref, chatHref, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact and FAQ",
@@ -53,90 +53,73 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Let's have a chat"
-        intro="Tell me a bit about yourself and what you're after, and I'll get back to you to organise a free intro chat."
-      />
+        intro="Get in touch directly by phone, email or Instagram, or check the details and FAQs below."
+      >
+        <Button href={chatHref} size="lg">
+          Book a free chat
+        </Button>
+        <Button href={bookingHref} variant="light" size="lg">
+          Book a class
+        </Button>
+      </PageHero>
 
       <Section tone="offwhite" id="enquire">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
-          <div className="rounded-3xl bg-white p-6 shadow-sm md:p-10">
-            <h2 className="text-2xl font-bold text-forest">Book a free intro chat</h2>
-            <p className="mt-2 text-charcoal/75">
-              No pressure, no hard sell. Just a relaxed chat to see if TEP is right for you.
-            </p>
-            <ContactForm />
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="rounded-3xl bg-forest p-6 text-offwhite md:p-8">
+            <h2 className="text-xl font-bold text-sandstone">Details</h2>
+            <ul className="mt-5 space-y-4">
+              <li className="flex gap-3">
+                <Clock size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
+                <span>
+                  Monday and Thursday, 7:00–8:15 pm
+                  <br />
+                  <span className="text-sm text-offwhite/70">
+                    Classes resume {site.resumeDate}
+                  </span>
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <MapPin size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
+                <span>
+                  {site.address}
+                  <br />
+                  <span className="text-sm text-offwhite/70">{site.addressNote}</span>
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <Phone size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:underline">
+                  {site.phone}
+                </a>
+              </li>
+              <li className="flex gap-3">
+                <Mail size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
+                <a href={`mailto:${site.email}`} className="break-all hover:underline">
+                  {site.email}
+                </a>
+              </li>
+              <li className="flex gap-3">
+                <AtSign size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
+                <a
+                  href={`https://instagram.com/${site.instagram}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline"
+                >
+                  @{site.instagram}
+                </a>
+              </li>
+            </ul>
           </div>
 
-          <div className="space-y-6">
-            <div
-              id="booking"
-              className="scroll-mt-24 rounded-3xl border-2 border-dashed border-accent/50 bg-accent/5 p-6"
-            >
-              <div className="flex items-center gap-3">
-                <CalendarClock size={26} className="text-accent" aria-hidden="true" />
-                <h2 className="text-xl font-bold text-forest">Online booking coming soon</h2>
-              </div>
-              <p className="mt-3 text-charcoal/80">
-                Existing clients will soon be able to book and cancel class spots right here. Until
-                then, keep booking your spot the usual way, or send me a message.
-              </p>
-            </div>
-
-            <div className="rounded-3xl bg-forest p-6 text-offwhite md:p-8">
-              <h2 className="text-xl font-bold text-sandstone">Details</h2>
-              <ul className="mt-5 space-y-4">
-                <li className="flex gap-3">
-                  <Clock size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
-                  <span>
-                    Monday and Thursday, 7:00–8:15 pm
-                    <br />
-                    <span className="text-sm text-offwhite/70">
-                      Classes resume {site.resumeDate}
-                    </span>
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <MapPin size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
-                  <span>
-                    {site.address}
-                    <br />
-                    <span className="text-sm text-offwhite/70">{site.addressNote}</span>
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <Phone size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
-                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:underline">
-                    {site.phone}
-                  </a>
-                </li>
-                <li className="flex gap-3">
-                  <Mail size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
-                  <a href={`mailto:${site.email}`} className="break-all hover:underline">
-                    {site.email}
-                  </a>
-                </li>
-                <li className="flex gap-3">
-                  <AtSign size={20} className="mt-0.5 shrink-0 text-sandstone" aria-hidden="true" />
-                  <a
-                    href={`https://instagram.com/${site.instagram}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline"
-                  >
-                    @{site.instagram}
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="overflow-hidden rounded-3xl shadow-sm">
-              <iframe
-                title="Map of Sutherland NSW"
-                src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
-                className="h-72 w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+          <div className="overflow-hidden rounded-3xl shadow-sm">
+            <iframe
+              title="Map of Sutherland NSW"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
+              className="h-full min-h-72 w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </Section>

@@ -44,5 +44,6 @@ export const navLinks = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const bookingHref = "/contact#booking";
-export const chatHref = "/contact#enquire";
+// CONFIRM: placeholder Mindbody booking URL
+export const bookingHref = "https://www.mindbodyonline.com/explore/locations/jungle-five-dock";
+export const chatHref = "https://www.mindbodyonline.com/explore/locations/jungle-five-dock";
